@@ -179,9 +179,10 @@
   }
 }
 
-/* Narrow side blocks are tall here: keep them clear of the name above. */
+/* The narrow left block is tall here: keep it clear of the name above. The
+   right block stays higher, clear of the fixed chat button. */
 @media (min-width: 860px) and (max-width: 1180px) {
-  .side {
+  .left {
     bottom: clamp(56px, 9.3svh, 84px);
   }
 }

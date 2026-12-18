@@ -3,7 +3,8 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import type { RefObject } from "react";
+import { useEffect, type RefObject } from "react";
+import { useHydrated } from "./browser";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -41,6 +42,24 @@ function watchTicker(onStall: () => void) {
     document.removeEventListener("visibilitychange", arm);
     gsap.ticker.remove(count);
   };
+}
+
+/**
+ * For components that fold content away once hydrated, which moves everything
+ * below them: re-measures the scroll triggers. It waits two frames because a
+ * refresh restores the old scroll offset, which would undo the browser's own
+ * correction and make the page jump for anyone already scrolled past.
+ */
+export function useRefreshAfterFold() {
+  const hydrated = useHydrated();
+
+  useEffect(() => {
+    if (!hydrated) return;
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => ScrollTrigger.refresh());
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [hydrated]);
 }
 
 /**

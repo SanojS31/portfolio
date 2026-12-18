@@ -78,10 +78,10 @@ export const veloxTabs: VeloxTab[] = [
       'Nothing verified: "I couldn\'t find a reliable answer"',
     ],
     log: [
-      { type: "cmd", text: '← model   [[1|"allow the model to extrapolate…"]]' },
+      { type: "cmd", text: '← model    [[1|"allow the model to extrapolate…"]]' },
       { type: "step", text: "→ match    substring of chunk 1" },
       { type: "ok", text: "✓ verified page 6" },
-      { type: "cmd", text: '← model   [[2|"a sentence the source never says"]]' },
+      { type: "cmd", text: '← model    [[2|"a sentence the source never says"]]' },
       { type: "bad", text: "✗ dropped  not found in source" },
     ],
   },

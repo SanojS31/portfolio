@@ -6,6 +6,7 @@ export const profile = {
     "3+ years of professional experience, 1+ in full-stack development. I build products end to end, and AI that cites its sources.",
   location: "Tirupur, India",
   openTo: "Open to roles",
+  email: "sanojtindu@gmail.com",
   links: {
     github: "https://github.com/SanojS31",
     linkedin: "https://www.linkedin.com/in/sanoj-s/",

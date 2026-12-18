@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useRef, useState, type KeyboardEvent } from "react";
 import { velox, veloxTabs } from "@/content/velox";
 import { useHydrated } from "@/lib/browser";
-import { gsap, MOTION, ScrollTrigger, useMotion } from "@/lib/motion";
+import { gsap, MOTION, useMotion, useRefreshAfterFold } from "@/lib/motion";
 import styles from "./velox.module.css";
 
 const LINE_GAP = 0.48;
@@ -38,10 +38,7 @@ export function VeloxTabs() {
   const [active, setActive] = useState(0);
   const hydrated = useHydrated();
 
-  // Collapsing the panels moves everything below this section.
-  useEffect(() => {
-    if (hydrated) ScrollTrigger.refresh();
-  }, [hydrated]);
+  useRefreshAfterFold();
 
   useMotion(
     root,

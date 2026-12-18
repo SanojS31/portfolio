@@ -13,7 +13,7 @@ export function SectionHeader({ id, label, title, accent }: Props) {
       <p className={`label ${accent}`}>{label}</p>
       <h2
         id={id}
-        className="mt-5 font-display text-[clamp(min(48px,13.3vw),6.2vw,88px)] leading-none font-extrabold tracking-[-0.02em]"
+        className="mt-5 font-display text-[clamp(min(48px,12.4vw),6.2vw,88px)] leading-none font-extrabold tracking-[-0.02em]"
       >
         {title}
         <span className={accent}>.</span>

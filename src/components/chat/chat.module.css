@@ -1,0 +1,267 @@
+.closed,
+.panel,
+.backdrop {
+  position: fixed;
+  z-index: 60;
+}
+
+.closed {
+  right: 16px;
+  bottom: 16px;
+  /* Only the pill itself should catch clicks. */
+  pointer-events: none;
+}
+
+.pill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 24px 0 20px;
+  border: 1px solid var(--color-border-soft);
+  border-radius: 999px;
+  background: var(--color-emerald);
+  box-shadow: 0 10px 30px -10px rgb(4 32 27 / 0.6);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-pearl);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+/* The page behind can be light or dark: a two-tone ring shows on both. */
+.pill:focus-visible {
+  box-shadow: 0 0 0 7px var(--color-emerald-deep);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--color-gold);
+}
+
+.tip {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 12px);
+  padding: 10px 16px;
+  border: 1px solid var(--color-card-border);
+  border-radius: 14px;
+  background: var(--color-card);
+  box-shadow: 0 10px 30px -10px rgb(4 32 27 / 0.5);
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--color-emerald);
+  white-space: nowrap;
+}
+
+/* Panel: a bottom sheet on phones, a floating card from 640px. */
+.backdrop {
+  inset: 0;
+  background: rgb(4 32 27 / 0.55);
+}
+
+.panel {
+  --focus: var(--color-gold-deep);
+
+  inset-inline: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  max-height: 75vh;
+  overflow: hidden;
+  /* The header is the same green as some sections: this sets it apart. */
+  border: 1px solid var(--color-border-soft);
+  border-radius: 22px 22px 0 0;
+  background: var(--color-card);
+  box-shadow: 0 24px 70px -16px rgb(4 32 27 / 0.6);
+  color: var(--color-emerald);
+}
+
+/* Focused only to announce the dialog; its controls show their own ring. */
+.panel:focus {
+  outline: none;
+}
+
+.bar {
+  --focus: var(--color-gold);
+
+  display: flex;
+  flex-shrink: 0;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 12px 16px 20px;
+  background: var(--color-emerald);
+  color: var(--color-pearl);
+}
+
+.close {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.close:hover {
+  background: var(--color-emerald-mid);
+}
+
+.close svg {
+  width: 22px;
+  height: 22px;
+}
+
+.log {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 20px;
+}
+
+.exchange + .exchange {
+  margin-top: 24px;
+}
+
+.question {
+  width: fit-content;
+  max-width: 85%;
+  margin-left: auto;
+  padding: 10px 16px;
+  border-radius: 18px 18px 4px 18px;
+  background: var(--color-emerald);
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--color-pearl);
+}
+
+.answer {
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.cite {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: var(--color-gold);
+  font-family: var(--font-dm-mono);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--color-emerald);
+}
+
+.sources {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-card-border);
+  color: var(--color-ink-soft);
+}
+
+.sources ol {
+  margin-top: 4px;
+  font-size: 14px;
+}
+
+.sources a {
+  display: block;
+  padding-block: 5px;
+  color: var(--color-emerald);
+}
+
+.sourceName {
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--color-card-border-strong);
+  text-underline-offset: 4px;
+}
+
+.sources a:hover .sourceName {
+  text-decoration-color: currentColor;
+}
+
+.chips {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 16px max(16px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--color-card-border);
+}
+
+.chips button {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--color-border-soft);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.chips button:hover {
+  background: var(--color-pearl);
+}
+
+@media (min-width: 640px) {
+  .closed {
+    right: 24px;
+    bottom: 24px;
+  }
+
+  .backdrop {
+    display: none;
+  }
+
+  .panel {
+    inset-inline: auto 24px;
+    bottom: 24px;
+    width: 360px;
+    max-height: min(620px, calc(100vh - 48px));
+    border-radius: 22px;
+  }
+}
+
+@media (min-width: 860px) {
+  /* Beside the pill: above it, the tip would cover the hero buttons. */
+  .tip {
+    right: calc(100% + 12px);
+    bottom: 7px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .closed,
+  .tip,
+  .panel {
+    animation: rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .dot {
+    animation: pulse 2s ease-out infinite;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes pulse {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-gold) 60%, transparent);
+  }
+  70%,
+  to {
+    box-shadow: 0 0 0 9px transparent;
+  }
+}
