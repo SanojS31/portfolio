@@ -40,7 +40,7 @@ export const jobs: Job[] = [
   },
   {
     role: "LIMS Operator",
-    company: "TÜV SÜD South Asia",
+    company: "TÜV SÜD",
     start: "Feb 2022",
     end: "Jan 2024",
     points: [

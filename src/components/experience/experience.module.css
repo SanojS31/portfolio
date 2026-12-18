@@ -11,7 +11,7 @@
 }
 
 .container {
-  max-width: 1200px;
+  max-width: 1240px;
   margin-inline: auto;
   padding: clamp(80px, 10vw, 144px) 24px;
 }
@@ -143,21 +143,5 @@
 
   .jobDates span {
     display: block;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .job:first-child .dot {
-    animation: pulse 2.4s ease-out infinite;
-  }
-}
-
-@keyframes pulse {
-  from {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-gold) 55%, transparent);
-  }
-  70%,
-  to {
-    box-shadow: 0 0 0 12px transparent;
   }
 }

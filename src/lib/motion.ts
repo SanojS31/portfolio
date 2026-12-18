@@ -13,16 +13,51 @@ export const MOTION = "(prefers-reduced-motion: no-preference)";
 export const FINE_POINTER = "(hover: hover) and (pointer: fine)";
 
 /**
+ * Calls `onStall` if GSAP's ticker does not run within two seconds. A tab
+ * opened in the background gets no frames, so there we wait until it is seen.
+ */
+function watchTicker(onStall: () => void) {
+  let frames = 0;
+  let timer = 0;
+  const count = () => {
+    if (++frames >= 2) gsap.ticker.remove(count);
+  };
+  const check = () => {
+    if (frames >= 2) return;
+    if (document.hidden) {
+      document.addEventListener("visibilitychange", arm, { once: true });
+    } else {
+      onStall();
+    }
+  };
+  const arm = () => {
+    timer = window.setTimeout(check, 2000);
+  };
+
+  gsap.ticker.add(count);
+  arm();
+  return () => {
+    window.clearTimeout(timer);
+    document.removeEventListener("visibilitychange", arm);
+    gsap.ticker.remove(count);
+  };
+}
+
+/**
  * The only way components should animate.
  *
  * Everything is visible in plain HTML/CSS; elements are hidden only by the
  * tweens created in `setup`. If setup throws, or GSAP's ticker never runs,
  * every inline style is reverted, so the content always ends up visible.
  * Register animations under MOTION: with reduced motion nothing runs at all.
+ *
+ * When a value in `dependencies` changes, everything is reverted and set up
+ * again.
  */
 export function useMotion(
   root: RefObject<HTMLElement | null>,
   setup: (mm: gsap.MatchMedia, root: HTMLElement) => void,
+  dependencies: unknown[] = [],
 ) {
   useGSAP(
     () => {
@@ -37,12 +72,8 @@ export function useMotion(
         return;
       }
 
-      const startFrame = gsap.ticker.frame;
-      const watchdog = window.setTimeout(() => {
-        if (gsap.ticker.frame - startFrame < 2) mm.revert();
-      }, 2000);
-      return () => window.clearTimeout(watchdog);
+      return watchTicker(() => mm.revert());
     },
-    { scope: root },
+    { scope: root, dependencies, revertOnUpdate: true },
   );
 }
