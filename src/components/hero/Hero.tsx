@@ -31,8 +31,8 @@ export function Hero() {
         <Image
           src="/sanoj.webp"
           alt={`Portrait of ${profile.name}`}
-          width={700}
-          height={692}
+          width={1254}
+          height={1240}
           priority
           sizes="(min-width: 860px) 720px, 106vw"
           className="size-full"

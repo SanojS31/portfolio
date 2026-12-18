@@ -1,13 +1,13 @@
 /*
  * Hero geometry. Mobile is normal flow; from 860px everything is layered.
  *
- * sanoj.webp is 700x692 and its top 10.4% is transparent, so the visible
+ * sanoj.webp is 1254x1240 and its top 10% is transparent, so the visible
  * figure is 0.896 of the image height. The photo and the name are sized from
  * the same variables to keep the head overlapping the lower part of the
  * letters at every viewport size.
  */
 .hero {
-  --photo-ratio: 700 / 692;
+  --photo-ratio: 1254 / 1240;
   --title-size: 30px;
   /* "SANOJ" in Syne 800 is ~5.75em wide: this is as big as fits one line. */
   --name-size: 16.4vw;
@@ -110,7 +110,7 @@
     /* Tallest photo that leaves the name ~130px from the top... */
     --photo-h-tall: calc((var(--hero-h) - 130px - var(--name-to-head)) / 0.896);
     /* ...and the widest whose shoulders (0.88 of its width) clear the text. */
-    --photo-h-wide: calc((50vw - var(--pad) - var(--side-w) - 20px) * 2.24);
+    --photo-h-wide: calc((50vw - var(--pad) - var(--side-w) - 24px) * 2.24);
     --photo-h: min(var(--photo-h-tall), var(--photo-h-wide));
 
     display: block;
