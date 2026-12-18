@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { ChatWidget } from "@/components/chat/ChatWidget";
 import { Contact } from "@/components/contact/Contact";
 import { Experience } from "@/components/experience/Experience";
@@ -8,11 +9,15 @@ import { SmoothScroll } from "@/components/SmoothScroll";
 import { Velox } from "@/components/velox/Velox";
 import { Work } from "@/components/work/Work";
 
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
 export default function Home() {
   return (
     <>
       <Nav />
-      <main>
+      <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
         <Velox />
         <Experience />

@@ -1,26 +1,46 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { velox } from "@/content/velox";
 import { useReducedMotion } from "@/lib/browser";
 import styles from "./velox.module.css";
 
 const VISIBLE = 0.4;
+/** How far below the screen the video starts loading. The poster hides the wait. */
+const NEAR = "50px";
 
 /**
- * Plays only while at least 40% is on screen. With reduced motion, or when the
- * browser refuses autoplay, the poster gets a play button instead.
+ * Loads when it comes near the screen and plays only while at least 40% is on
+ * it. With reduced motion, or when the browser refuses autoplay, the poster gets
+ * a play button instead.
  */
 export function VeloxVideo() {
   const ref = useRef<HTMLVideoElement>(null);
   const reduced = useReducedMotion();
   const [blocked, setBlocked] = useState(false);
   const [started, setStarted] = useState(false);
+  const [near, setNear] = useState(false);
   const manual = reduced || blocked;
 
   useEffect(() => {
     const video = ref.current;
     if (!video) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setNear(true);
+        observer.disconnect();
+      },
+      { rootMargin: NEAR },
+    );
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const video = ref.current;
+    if (!video || !near) return;
     // React does not write the muted attribute into the server HTML.
     video.muted = true;
 
@@ -41,7 +61,7 @@ export function VeloxVideo() {
       observer.disconnect();
       video.pause();
     };
-  }, [manual]);
+  }, [near, manual]);
 
   const start = () => {
     const video = ref.current;
@@ -56,10 +76,18 @@ export function VeloxVideo() {
   return (
     <figure data-velox="video">
       <div className={styles.frame}>
+        {/* Shows until the video takes over, and without JavaScript. */}
+        <Image
+          src={velox.video.poster}
+          alt=""
+          fill
+          unoptimized
+          className="object-cover"
+        />
         <video
           ref={ref}
-          src={velox.video.src}
-          poster={velox.video.poster}
+          src={near ? velox.video.src : undefined}
+          poster={near ? velox.video.poster : undefined}
           width={1280}
           height={800}
           muted
@@ -70,7 +98,7 @@ export function VeloxVideo() {
           aria-label={velox.video.label}
           className={styles.video}
         />
-        {manual && !started && (
+        {manual && near && !started && (
           <button
             type="button"
             onClick={start}

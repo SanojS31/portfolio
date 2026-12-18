@@ -3,7 +3,7 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useEffect, type RefObject } from "react";
+import { useEffect, useState, type RefObject } from "react";
 import { useHydrated } from "./browser";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -62,6 +62,29 @@ export function useRefreshAfterFold() {
   }, [hydrated]);
 }
 
+type MotionOptions = { dependencies?: unknown[]; eager?: boolean };
+
+/** True once the element has been within one screen of the visible area. */
+function useNear(root: RefObject<HTMLElement | null>) {
+  const [near, setNear] = useState(false);
+
+  useEffect(() => {
+    if (!root.current) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setNear(true);
+        observer.disconnect();
+      },
+      { rootMargin: "100% 0px" },
+    );
+    observer.observe(root.current);
+    return () => observer.disconnect();
+  }, [root]);
+
+  return near;
+}
+
 /**
  * The only way components should animate.
  *
@@ -70,17 +93,23 @@ export function useRefreshAfterFold() {
  * every inline style is reverted, so the content always ends up visible.
  * Register animations under MOTION: with reduced motion nothing runs at all.
  *
+ * `setup` waits until the root is near the screen, so that a slow phone does not
+ * prepare the whole page while it loads. Pass `eager` for the hero.
+ *
  * When a value in `dependencies` changes, everything is reverted and set up
  * again.
  */
 export function useMotion(
   root: RefObject<HTMLElement | null>,
   setup: (mm: gsap.MatchMedia, root: HTMLElement) => void,
-  dependencies: unknown[] = [],
+  { dependencies = [], eager = false }: MotionOptions = {},
 ) {
+  const near = useNear(root);
+  const ready = eager || near;
+
   useGSAP(
     () => {
-      if (!root.current) return;
+      if (!root.current || !ready) return;
       const mm = gsap.matchMedia(root);
 
       try {
@@ -93,6 +122,6 @@ export function useMotion(
 
       return watchTicker(() => mm.revert());
     },
-    { scope: root, dependencies, revertOnUpdate: true },
+    { scope: root, dependencies: [...dependencies, ready], revertOnUpdate: true },
   );
 }

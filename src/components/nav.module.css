@@ -1,0 +1,136 @@
+.header {
+  --bar-h: 68px;
+
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 40;
+  border-bottom: 1px solid transparent;
+}
+
+.header[data-fixed] {
+  position: fixed;
+}
+
+.header[data-solid],
+.header[data-open] {
+  border-color: var(--color-line);
+  background: color-mix(in srgb, var(--color-emerald) 85%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: var(--bar-h);
+  padding-inline: 24px;
+}
+
+.logo {
+  padding-block: 11px;
+  font-family: var(--font-syne);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.row {
+  display: none;
+}
+
+.link {
+  display: block;
+  color: var(--color-text-soft);
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.link:hover,
+.link[aria-current] {
+  color: var(--color-pearl);
+}
+
+.link span {
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.link[aria-current] span {
+  border-color: var(--color-gold);
+}
+
+.toggle {
+  min-width: 84px;
+  min-height: 44px;
+  padding-inline: 18px;
+  border: 1px solid var(--color-border-soft);
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.menu:popover-open {
+  position: fixed;
+  inset: calc(var(--bar-h) + 1px) 0 auto;
+  width: 100%;
+  max-width: none;
+  max-height: calc(100dvh - var(--bar-h) - 1px);
+  margin: 0;
+  padding: 12px 24px 24px;
+  overflow-y: auto;
+  border: 0;
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-emerald);
+  color: var(--color-pearl);
+}
+
+.menu .link {
+  padding-block: 14px;
+  font-family: var(--font-syne);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+@media (min-width: 640px) {
+  .toggle {
+    display: none;
+  }
+
+  .row {
+    display: flex;
+    gap: 24px;
+  }
+
+  .row .link {
+    padding-block: 10px;
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 860px) {
+  .bar {
+    padding-inline: clamp(24px, 2.5vw, 64px);
+  }
+
+  .row {
+    gap: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .header {
+    transition:
+      transform 0.3s ease-out,
+      background-color 0.3s,
+      border-color 0.3s;
+  }
+
+  /* Never slides away from under a keyboard user or an open menu. */
+  .header[data-away]:not([data-open]):not(:has(:focus-visible)) {
+    transform: translateY(-100%);
+  }
+}

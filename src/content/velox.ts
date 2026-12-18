@@ -21,7 +21,7 @@ export const velox = {
   repoText: "View the code on GitHub ↗",
   video: {
     src: "/velox-demo.mp4",
-    poster: "/velox-poster.jpg",
+    poster: "/velox-poster.webp",
     label: "Velox demo: asking a question and opening a verified citation",
     caption: "DEMO · ask, stream, click the citation, see the page",
   },

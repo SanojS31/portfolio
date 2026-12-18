@@ -19,7 +19,7 @@
   flex-direction: column;
   align-items: center;
   min-height: 100svh;
-  padding: 124px 24px 32px;
+  padding: 88px 24px 32px;
   background: radial-gradient(
     ellipse at 50% 70%,
     var(--color-emerald-mid) 0%,
@@ -91,12 +91,6 @@
   height: 8px;
   border-radius: 999px;
   background: var(--color-sage);
-}
-
-@media (min-width: 560px) {
-  .hero {
-    padding-top: 88px;
-  }
 }
 
 @media (min-width: 860px) {

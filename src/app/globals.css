@@ -48,6 +48,29 @@
   }
 }
 
+/* First focusable element of every page: off screen until it has focus. */
+@utility skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 70;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--color-gold);
+  color: var(--color-emerald);
+  font-weight: 700;
+
+  &:not(:focus) {
+    transform: translateY(-200%);
+  }
+
+  /* Gold on gold would not show: ring in emerald, then pearl. */
+  &:focus-visible {
+    outline-color: var(--color-pearl);
+    box-shadow: 0 0 0 3px var(--color-emerald);
+  }
+}
+
 /* Small uppercase label */
 @utility label {
   font-family: var(--font-dm-mono);

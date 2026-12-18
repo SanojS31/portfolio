@@ -33,8 +33,9 @@ export function Hero() {
           alt={`Portrait of ${profile.name}`}
           width={1254}
           height={1240}
-          priority
-          sizes="(min-width: 860px) 720px, 106vw"
+          preload
+          fetchPriority="high"
+          sizes="(min-width: 1286px) 720px, (min-width: 860px) 56vw, min(106vw, 425px)"
           className="size-full"
         />
       </div>

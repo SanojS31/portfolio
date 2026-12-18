@@ -11,25 +11,24 @@ const rows = [logos.slice(0, half), logos.slice(half)];
 
 function Pills({ skills, copy }: { skills: Skill[]; copy?: boolean }) {
   return (
-    <ul
-      aria-hidden={copy}
-      className={copy ? `${styles.pills} ${styles.copy}` : styles.pills}
-    >
+    <ul className={copy ? `${styles.pills} ${styles.copy}` : styles.pills}>
       {skills.map((skill) => (
         <li key={skill.name} className={styles.pill}>
           <SkillLogo skill={skill} reuse />
-          {/* The logo already carries the name for screen readers. */}
-          <span aria-hidden="true">{skill.name}</span>
+          {skill.name}
         </li>
       ))}
     </ul>
   );
 }
 
-/** CSS only: without motion it is a single static, wrapped set of pills. */
+/**
+ * CSS only: without motion it is a single static, wrapped set of pills.
+ * Hidden from screen readers, because the grid below lists the same skills.
+ */
 export function Marquee() {
   return (
-    <div className={styles.marquee}>
+    <div aria-hidden="true" className={styles.marquee}>
       {rows.map((skills) => (
         <div key={skills[0].name} className={styles.track}>
           <Pills skills={skills} />

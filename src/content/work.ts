@@ -98,7 +98,7 @@ export const projects: Project[] = [
     links: [],
   },
   {
-    name: "Legal Case Management Platform",
+    name: "Legal case management platform",
     kind: "Client project · private",
     desc: "A role-based case management portal for a legal firm, with real-time case chat and deadline reminders.",
     stack: [

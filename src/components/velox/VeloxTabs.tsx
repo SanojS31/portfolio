@@ -79,7 +79,7 @@ export function VeloxTabs() {
         return () => observer.disconnect();
       });
     },
-    [active, hydrated],
+    { dependencies: [active, hydrated] },
   );
 
   const select = (index: number) => {
@@ -157,7 +157,13 @@ export function VeloxTabs() {
                 <span>{velox.logTitle}</span>
                 <span>{tab.label}</span>
               </p>
-              <pre className={styles.log}>
+              {/* Scrolls sideways on phones, so the keyboard must reach it. */}
+              <pre
+                role="group"
+                aria-label={`${tab.label} log`}
+                tabIndex={0}
+                className={styles.log}
+              >
                 {tab.log.map((line) => (
                   <span key={line.text} data-line className={styles[line.type]}>
                     <LogText text={line.text} />

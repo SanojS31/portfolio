@@ -63,7 +63,7 @@ export function HeroStage({ children }: { children: ReactNode }) {
         page.removeEventListener("pointerleave", onLeave);
       };
     });
-  });
+  }, { eager: true });
 
   return (
     <section ref={root} id="top" className={styles.hero}>
