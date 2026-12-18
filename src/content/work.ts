@@ -1,9 +1,9 @@
-// Source of truth: public/Sanoj_S_CV.pdf. Links only where the CV has them.
+// Links only where the CV has them. Client projects are private: no links.
 import { profile } from "./profile";
 
 export type Project = {
   name: string;
-  kind: "Personal project" | "Client project";
+  kind: "Personal project" | "Client project · private";
   desc: string;
   stack: string[];
   facts: string[];
@@ -76,13 +76,41 @@ export const projects: Project[] = [
     ],
   },
   {
-    name: "Course booking",
-    kind: "Client project",
+    name: "Educational Platform (LMS)",
+    kind: "Client project · private",
     desc: "Course-booking platform with a quiz builder, analytics dashboards and online payments.",
-    stack: ["Stripe", "GoCardless", "FreeAgent"],
+    stack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "GoCardless",
+      "FreeAgent",
+      "AWS EC2",
+    ],
     facts: [
-      "Four role-based portals: Admin, Staff, Parent and Student.",
-      "Term-based scheduling that auto-generates weekly live class slots.",
+      "Four role-based portals: Admin, Staff, Parent and Student; terms auto-generate weekly live class slots.",
+      "Parents pay in full or in three instalments via GoCardless, with FreeAgent invoices and an admin payment-verification table.",
+    ],
+    links: [],
+  },
+  {
+    name: "Legal Case Management Platform",
+    kind: "Client project · private",
+    desc: "A role-based case management portal for a legal firm, with real-time case chat and deadline reminders.",
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Socket.IO",
+    ],
+    facts: [
+      "Built the WhatsApp-style chat from scratch: a group chat is created for each case, with read receipts and transaction-safe message sends.",
+      "Built the admin dashboard and a reminder module that alerts users before case deadlines.",
     ],
     links: [],
   },

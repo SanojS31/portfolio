@@ -16,7 +16,16 @@ export function Work() {
             accent="text-gold-deep"
           />
           <p className="max-w-[360px] text-[17px] leading-relaxed text-balance text-ink-soft">
-            {work.intro}
+            {/* Never break a line inside "e-commerce". */}
+            {work.intro.split(/(e-commerce)/).map((part, index) =>
+              index % 2 ? (
+                <span key={index} className="whitespace-nowrap">
+                  {part}
+                </span>
+              ) : (
+                part
+              ),
+            )}
           </p>
         </div>
 
@@ -40,7 +49,7 @@ export function Work() {
 
                 <ProjectDetails project={project} />
 
-                {project.links.length > 0 ? (
+                {project.links.length > 0 && (
                   <ul className={styles.links}>
                     {project.links.map((link) => (
                       <li key={link.href}>
@@ -53,10 +62,6 @@ export function Work() {
                       </li>
                     ))}
                   </ul>
-                ) : (
-                  <p className={`${styles.links} text-ink-soft`}>
-                    Client project · private
-                  </p>
                 )}
               </article>
             </li>

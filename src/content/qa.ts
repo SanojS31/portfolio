@@ -18,11 +18,10 @@ export const qa: QA[] = [
   {
     question: "What has Sanoj built?",
     answer:
-      "Velox, a document Q&A app that checks every quote against its source [1], and Mirni, a full-stack e-commerce platform [2]. For clients, he has worked on course-booking and legal case management platforms [3].",
+      "Velox, a document Q&A app that checks every quote against its source [1], and Mirni, a full-stack e-commerce platform [2]. For clients, he has worked on an educational platform (LMS) and a legal case management platform [2].",
     sources: [
       { label: "Inside Velox", href: "#velox" },
       { label: "Selected work", href: "#work" },
-      { label: "Experience: Geekstack", href: "#experience" },
     ],
   },
   {
