@@ -1,0 +1,187 @@
+.section {
+  overflow-x: clip;
+  padding-block: clamp(80px, 10vw, 144px);
+  background: var(--color-emerald);
+}
+
+.container {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.logo {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+}
+
+.monogram {
+  display: grid;
+  place-items: center;
+  height: 32px;
+  font-family: var(--font-syne);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Marquee: static and wrapped by default, moving only when motion is welcome. */
+.marquee {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: clamp(40px, 5vw, 64px);
+  padding-inline: 24px;
+}
+
+.track,
+.pills {
+  display: contents;
+}
+
+.copy {
+  display: none;
+}
+
+.pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px 10px 16px;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  color: var(--color-pearl);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.pill .logo {
+  width: 22px;
+  height: 22px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marquee {
+    display: grid;
+    /* Not auto: the rows are far wider than the screen. */
+    grid-template-columns: 100%;
+    gap: 16px;
+    padding-inline: 0;
+    overflow: hidden;
+  }
+
+  .track {
+    display: flex;
+    width: max-content;
+    min-width: 200%;
+    animation: slide 40s linear infinite;
+  }
+
+  .track:nth-child(even) {
+    animation-direction: reverse;
+  }
+
+  .marquee:hover .track {
+    animation-play-state: paused;
+  }
+
+  /* Two identical halves; the trailing gap is inside each, so -50% loops. */
+  .pills {
+    display: flex;
+    flex: 1 0 auto;
+    justify-content: space-around;
+    gap: 16px;
+    padding-right: 16px;
+  }
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.groups {
+  display: grid;
+  gap: 48px;
+  margin-top: clamp(56px, 7vw, 96px);
+}
+
+.group {
+  display: grid;
+  gap: 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  gap: 12px;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 100%;
+  min-height: 124px;
+  padding: 18px 10px;
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  background: var(--color-emerald-deep);
+  color: var(--color-pearl);
+  text-align: center;
+}
+
+.tile .logo,
+.tile .monogram {
+  transition: color 0.2s;
+}
+
+.tile:hover,
+.tile:focus-visible {
+  border-color: var(--color-gold);
+}
+
+.tile:hover .logo,
+.tile:hover .monogram,
+.tile:focus-visible .logo,
+.tile:focus-visible .monogram {
+  color: var(--color-gold);
+}
+
+.exposure {
+  margin-top: -6px;
+  font-family: var(--font-dm-mono);
+  font-size: 12px;
+  color: var(--color-mist);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tile {
+    transition:
+      transform 0.2s,
+      border-color 0.2s;
+  }
+
+  .tile:hover,
+  .tile:focus-visible {
+    transform: translateY(-4px);
+  }
+}
+
+@media (min-width: 860px) {
+  .container {
+    padding-inline: 36px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .group {
+    grid-template-columns: 220px 1fr;
+    gap: 32px;
+  }
+}

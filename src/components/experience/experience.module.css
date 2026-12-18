@@ -1,0 +1,163 @@
+.section {
+  /* x of the line inside the container, and of the cards' left edge. On
+     mobile the container is inset 24px, so this puts the line at 20px. */
+  --line-x: -4px;
+  --card-x: 20px;
+
+  /* Cards start 40px to the right: never let that cause sideways scroll. */
+  overflow-x: clip;
+  background: var(--color-pearl);
+  color: var(--color-emerald);
+}
+
+.container {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: clamp(80px, 10vw, 144px) 24px;
+}
+
+.timeline {
+  position: relative;
+  margin-top: clamp(48px, 6vw, 80px);
+}
+
+.line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--line-x) - 1px);
+  width: 2px;
+  border-radius: 2px;
+  background: var(--color-card-border);
+}
+
+.progress {
+  background: var(--color-gold);
+  transform-origin: top;
+}
+
+.jobs {
+  display: grid;
+  gap: 28px;
+}
+
+.job {
+  position: relative;
+  padding-left: var(--card-x);
+}
+
+.dot {
+  position: absolute;
+  z-index: 1;
+  top: 32px;
+  left: calc(var(--line-x) - 7px);
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--color-gold);
+  border-radius: 999px;
+  background: var(--color-pearl);
+}
+
+/* Jobs are newest first. */
+.job:first-child .dot {
+  background: var(--color-gold);
+}
+
+.card {
+  position: relative;
+  padding: 24px 20px;
+  border: 1px solid var(--color-card-border);
+  border-radius: 22px;
+  background: var(--color-card);
+}
+
+.cardSmall {
+  height: 100%;
+}
+
+.dates {
+  margin-bottom: 10px;
+  font-family: var(--font-dm-mono);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--color-gold-deep);
+}
+
+.points {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--color-ink-soft);
+}
+
+.points li {
+  position: relative;
+  padding-left: 22px;
+}
+
+.points li::before {
+  content: "";
+  position: absolute;
+  top: 0.55em;
+  left: 2px;
+  width: 7px;
+  height: 7px;
+  background: var(--color-gold-deep);
+  transform: rotate(45deg);
+}
+
+.education {
+  margin-top: 56px;
+  padding-left: var(--card-x);
+}
+
+@media (min-width: 860px) {
+  .section {
+    --line-x: 120px;
+    --card-x: 160px;
+  }
+
+  .container {
+    padding-inline: 36px;
+  }
+
+  .card {
+    padding: 28px;
+  }
+
+  .cardSmall {
+    padding: 22px 24px;
+  }
+
+  /* Out of the card, to the left of the line, one date per row. */
+  .jobDates {
+    position: absolute;
+    top: 28px;
+    right: calc(100% + var(--card-x) - var(--line-x) + 24px);
+    margin: 0;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .jobDates span {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .job:first-child .dot {
+    animation: pulse 2.4s ease-out infinite;
+  }
+}
+
+@keyframes pulse {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-gold) 55%, transparent);
+  }
+  70%,
+  to {
+    box-shadow: 0 0 0 12px transparent;
+  }
+}

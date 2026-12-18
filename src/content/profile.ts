@@ -3,7 +3,7 @@ export const profile = {
   role: "Full Stack Developer",
   stackLine: "MERN · Next.js · TypeScript · RAG",
   summary:
-    "3+ years of professional experience. I build products end to end, and AI that cites its sources.",
+    "3+ years of professional experience, 1+ in full-stack development. I build products end to end, and AI that cites its sources.",
   location: "Tirupur, India",
   openTo: "Open to roles",
   links: {
