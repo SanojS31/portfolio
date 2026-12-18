@@ -76,7 +76,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    name: "Educational Platform (LMS)",
+    name: "Course booking platform",
     kind: "Client project · private",
     desc: "Course-booking platform with a quiz builder, analytics dashboards and online payments.",
     stack: [
@@ -86,13 +86,14 @@ export const projects: Project[] = [
       "Node.js",
       "Express",
       "MongoDB",
+      "Stripe",
       "GoCardless",
       "FreeAgent",
       "AWS EC2",
     ],
     facts: [
       "Four role-based portals: Admin, Staff, Parent and Student; terms auto-generate weekly live class slots.",
-      "Parents pay in full or in three instalments via GoCardless, with FreeAgent invoices and an admin payment-verification table.",
+      "Online payments via Stripe and GoCardless with FreeAgent invoices; parents can pay in full or in three instalments, checked in an admin payment-verification table.",
     ],
     links: [],
   },
