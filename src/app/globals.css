@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  --color-emerald: #0c3b33;
+  --color-emerald-deep: #082a24;
+  --color-emerald-ink: #04201b;
+  --color-emerald-mid: #14584b;
+  --color-line: #24685a;
+  --color-border-soft: #5c9988;
+
+  --color-gold: #e3b94f;
+  --color-gold-deep: #7a5c0c;
+
+  --color-pearl: #f3f4ef;
+  --color-card: #ffffff;
+  --color-card-border: #dfe3da;
+  --color-card-border-strong: #c2c8bb;
+
+  --color-sage: #9fd8c0;
+  --color-mist: #b9d3c9;
+  --color-text-soft: #d7e6df;
+  --color-ink-soft: #2f5a50;
+}
+
+/* Font variables are set on <html> by next/font, so these must be inlined. */
+@theme inline {
+  --font-display: var(--font-syne);
+  --font-sans: var(--font-dm-sans);
+  --font-mono: var(--font-dm-mono);
+}
+
+@layer base {
+  html {
+    background: var(--color-emerald);
+    color: var(--color-pearl);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+/* Small uppercase label */
+@utility label {
+  font-family: var(--font-dm-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Pill button: combine with btn-gold or btn-outline */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding-inline: 24px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+
+@utility btn-gold {
+  background: var(--color-gold);
+  color: var(--color-emerald);
+
+  &:hover {
+    background: color-mix(in srgb, var(--color-gold) 88%, white);
+  }
+}
+
+@utility btn-outline {
+  border-color: var(--color-border-soft);
+  color: var(--color-pearl);
+
+  &:hover {
+    border-color: var(--color-pearl);
+  }
+}

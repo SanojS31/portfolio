@@ -1,0 +1,216 @@
+/*
+ * Hero geometry. Mobile is normal flow; from 860px everything is layered.
+ *
+ * sanoj.webp is 700x692 and its top 10.4% is transparent, so the visible
+ * figure is 0.896 of the image height. The photo and the name are sized from
+ * the same variables to keep the head overlapping the lower part of the
+ * letters at every viewport size.
+ */
+.hero {
+  --photo-ratio: 700 / 692;
+  --title-size: 30px;
+  /* "SANOJ" in Syne 800 is ~5.75em wide: this is as big as fits one line. */
+  --name-size: 16.4vw;
+  --photo-h: min(420px, 105vw);
+
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100svh;
+  padding: 88px 24px 32px;
+  background: radial-gradient(
+    ellipse at 50% 70%,
+    var(--color-emerald-mid) 0%,
+    var(--color-emerald) 62%
+  );
+}
+
+.rings {
+  display: none;
+}
+
+.name {
+  position: relative;
+  z-index: 10;
+  font-family: var(--font-syne);
+  font-size: var(--name-size);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.photo {
+  position: relative;
+  z-index: 20;
+  left: 50%;
+  align-self: flex-start;
+  flex-shrink: 0;
+  height: var(--photo-h);
+  aspect-ratio: var(--photo-ratio);
+  /* Pull the head up over the bottom of the letters. */
+  margin-top: calc(var(--photo-h) * -0.104 - var(--name-size) * 0.42);
+  /* First paint only: GSAP replaces this with xPercent: -50. */
+  transform: translateX(-50%);
+  mask-image: linear-gradient(to bottom, #000 80%, transparent);
+  pointer-events: none;
+}
+
+.side {
+  position: relative;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.right {
+  margin-top: 32px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.hint {
+  position: relative;
+  z-index: 30;
+  margin-top: 40px;
+  white-space: nowrap;
+}
+
+.pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--color-sage);
+}
+
+@media (min-width: 860px) {
+  .hero {
+    --hero-h: clamp(620px, 100svh, 900px);
+    --pad: clamp(24px, 2.5vw, 64px);
+    --side-w: clamp(170px, 25.5vw - 49px, 300px);
+    --name-size: clamp(96px, 16vw, 236px);
+    /* From the top of the name's box down to the top of the head. */
+    --name-to-head: calc(var(--name-size) * 0.58);
+    /* Tallest photo that leaves the name ~130px from the top... */
+    --photo-h-tall: calc((var(--hero-h) - 130px - var(--name-to-head)) / 0.896);
+    /* ...and the widest whose shoulders (0.88 of its width) clear the text. */
+    --photo-h-wide: calc((50vw - var(--pad) - var(--side-w) - 20px) * 2.24);
+    --photo-h: min(var(--photo-h-tall), var(--photo-h-wide));
+
+    display: block;
+    height: var(--hero-h);
+    min-height: 0;
+    padding: 0;
+  }
+
+  .rings {
+    display: block;
+    position: absolute;
+    top: 52%;
+    left: 50%;
+    width: 1100px;
+    max-width: none;
+    transform: translate(-50%, -50%);
+  }
+
+  .name {
+    position: absolute;
+    inset-inline: 0;
+    /* 130px, or lower when the photo had to shrink, so they still overlap. */
+    top: calc(var(--hero-h) - var(--photo-h) * 0.896 - var(--name-to-head));
+    text-align: center;
+  }
+
+  .photo {
+    position: absolute;
+    bottom: 0;
+    margin-top: 0;
+  }
+
+  .side {
+    position: absolute;
+    bottom: clamp(84px, 13.3svh, 120px);
+    width: var(--side-w);
+    margin-top: 0;
+  }
+
+  .left {
+    left: var(--pad);
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .right {
+    right: var(--pad);
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .actions {
+    justify-content: flex-end;
+  }
+
+  .hint {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 20px;
+    width: fit-content;
+    margin: 0 auto;
+    padding: 6px 16px;
+    border-radius: 999px;
+    /* Keeps the text readable where it crosses the fading white shirt. */
+    background: color-mix(in srgb, var(--color-emerald-deep) 80%, transparent);
+  }
+}
+
+/* Before hydration, hide what GSAP is about to animate in. Skipped without
+   JavaScript and under reduced motion, where content is simply visible. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .hero [data-hero] {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ringClockwise,
+  .ringCounter {
+    /* The viewBox is centred on 0,0, so this is the centre of the rings. */
+    transform-origin: 0 0;
+    animation: spin 90s linear infinite;
+  }
+
+  .ringCounter {
+    animation-duration: 140s;
+    animation-direction: reverse;
+  }
+
+  .pulse {
+    animation: pulse 2s ease-out infinite;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-sage) 60%, transparent);
+  }
+  70%,
+  to {
+    box-shadow: 0 0 0 10px transparent;
+  }
+}

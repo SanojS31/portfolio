@@ -1,0 +1,15 @@
+export const profile = {
+  name: "Sanoj S",
+  role: "Full Stack Developer",
+  stackLine: "MERN · Next.js · TypeScript · RAG",
+  summary:
+    "3+ years of professional experience. I build products end to end, and AI that cites its sources.",
+  location: "Tirupur, India",
+  openTo: "Open to roles",
+  links: {
+    github: "https://github.com/SanojS31",
+    linkedin: "https://www.linkedin.com/in/sanoj-s/",
+    veloxRepo: "https://github.com/SanojS31/Velox",
+    resume: "/Sanoj_S_CV.pdf",
+  },
+} as const;
