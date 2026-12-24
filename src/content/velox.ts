@@ -18,7 +18,9 @@ export const velox = {
   heading: "Inside Velox",
   intro:
     "A document Q&A app that refuses to guess. Every answer carries a quote the server checks word for word; click it and the PDF opens at the passage.",
+  liveText: "Try the live demo ↗",
   repoText: "View the code on GitHub ↗",
+  demoLogin: "Demo login: demo@velox.app · Velox@12345",
   video: {
     src: "/velox-demo.mp4",
     poster: "/velox-poster.webp",

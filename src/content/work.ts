@@ -40,7 +40,10 @@ export const projects: Project[] = [
       "RAG pipeline built without LangChain, with answers streamed over SSE.",
       "Split-view pdf.js viewer that highlights the exact passage, including inside tables.",
     ],
-    links: [{ label: "GitHub", href: profile.links.veloxRepo }],
+    links: [
+      { label: "Live demo", href: profile.links.veloxLive },
+      { label: "GitHub", href: profile.links.veloxRepo },
+    ],
   },
   {
     name: "Mirni",

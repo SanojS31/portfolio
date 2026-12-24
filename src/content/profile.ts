@@ -11,6 +11,7 @@ export const profile = {
     github: "https://github.com/SanojS31",
     linkedin: "https://www.linkedin.com/in/sanoj-s/",
     veloxRepo: "https://github.com/SanojS31/Velox",
+    veloxLive: "https://velox-sanoj.vercel.app",
     resume: "/Sanoj_S_CV.pdf",
   },
 } as const;
