@@ -27,7 +27,7 @@ export const qa: QA[] = [
   {
     question: "What's his tech stack?",
     answer:
-      "TypeScript, React and Next.js on the front end, with Node.js, Express and MongoDB behind it [1]. For AI features he uses RAG, embeddings, Qdrant and the Gemini API [1], and you can see them at work in Velox [2].",
+      "TypeScript, React and Next.js on the front end, with Node.js, Express and MongoDB behind it [1]. For AI features he uses RAG, embeddings, hybrid search, Qdrant and the Gemini API [1], and you can see them at work in Velox [2].",
     sources: [
       { label: "Skills", href: "#skills" },
       { label: "Inside Velox", href: "#velox" },

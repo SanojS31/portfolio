@@ -37,8 +37,8 @@ export const projects: Project[] = [
       "GitHub Actions",
     ],
     facts: [
-      "RAG pipeline built without LangChain, with answers streamed over SSE.",
-      "Split-view pdf.js viewer that highlights the exact passage, including inside tables.",
+      "RAG built without LangChain, with hybrid search measured on a 78-question evaluation set.",
+      "Verified citations in a pdf.js viewer; Docker images and CI/CD to Render and Vercel.",
     ],
     links: [
       { label: "Live demo", href: profile.links.veloxLive },
